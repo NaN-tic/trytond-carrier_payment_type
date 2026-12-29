@@ -48,6 +48,15 @@ class CarrierPaymentType(ModelSQL, ModelView):
     def default_operation():
         return 'percentage'
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.value is not None:
+            parts.append(str(self.value))
+        if self.operation:
+            field = type(self).operation
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
 
 class Carrier(metaclass=PoolMeta):
     __name__ = 'carrier'
